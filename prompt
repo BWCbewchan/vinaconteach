@@ -1,0 +1,444 @@
+🚀 FULL SYSTEM PROMPT – LMS + CRM + LANDING PAGE
+Hệ thống đào tạo kỹ thuật (Offline + Online + Hybrid – Multi Branch – Scalable SaaS Ready)
+🎯 MỤC TIÊU DỰ ÁN
+
+Xây dựng hệ thống web LMS chuyên cho trung tâm đào tạo kỹ thuật (Revit, Dynamo, AutoCAD, BIM…) bao gồm:
+
+UI Học viên
+
+UI Giáo viên
+
+UI Admin học thuật
+
+UI CRM kinh doanh
+
+Landing Page marketing
+
+Hệ thống phải:
+
+Hỗ trợ Offline / Online / Hybrid
+
+Quản lý nhiều cơ sở
+
+Chuẩn bị sẵn kiến trúc để mở rộng thành chuỗi
+
+Tách module rõ ràng
+
+Giai đoạn 1: Frontend hoàn chỉnh với mock data
+
+Giai đoạn 2: Dễ dàng tích hợp backend thật
+
+🧱 TECH STACK (GIAI ĐOẠN 1)
+
+Next.js (khuyến nghị App Router) hoặc React
+
+TailwindCSS
+
+Component-based architecture
+
+Context API / Zustand để quản lý state
+
+Service layer giả lập API (mock service)
+
+Routing phân quyền rõ ràng
+
+Yêu cầu:
+
+Không hardcode dữ liệu trong component
+
+Tách rõ:
+
+UI layer
+
+State layer
+
+Service layer (mock API)
+
+Cấu trúc sẵn sàng thay service bằng API thật
+
+🏢 HỆ THỐNG ĐA CƠ SỞ (MULTI-BRANCH)
+
+Hệ thống phải hỗ trợ:
+
+Nhiều cơ sở (HCM, HN, DN…)
+
+Mỗi cơ sở có:
+
+Lớp riêng
+
+Giảng viên riêng
+
+Doanh thu riêng
+
+Admin có thể lọc theo cơ sở
+
+CRM theo dõi lead theo từng cơ sở
+
+Cho phép mở rộng không giới hạn số lượng cơ sở
+
+🏷 CẤU TRÚC MÃ LỚP (BẮT BUỘC)
+
+Format:
+
+BRANCH-COURSE-LEVELCODE-MODE
+
+Ví dụ:
+
+HCM-RVT-BASIC01-OFF
+HN-DYN-ADV02-ONL
+DN-ACAD-PRO03-HYB
+
+MODE:
+
+OFF = Offline
+ONL = Online
+HYB = Hybrid
+
+Yêu cầu:
+
+Auto generate mã lớp khi tạo lớp
+
+Không trùng mã lớp
+
+Có thể clone lớp
+
+Có thể cấu hình lại format trong tương lai
+
+Có thể thêm hậu tố theo năm nếu cần
+
+🖥 5 UI CHÍNH
+1️⃣ UI HỌC VIÊN
+
+Dashboard:
+
+Tổng số lớp đang học
+
+Tiến độ %
+
+Trạng thái lớp
+
+Lịch học gần nhất
+
+Chức năng:
+
+Xem danh sách lớp đã đăng ký
+
+Xem chi tiết lớp:
+
+Tài liệu
+
+Video
+
+Bài tập
+
+Upload bài
+
+Xem điểm
+
+Xem nhận xét giáo viên
+
+Xem lịch học
+
+Xem chứng chỉ (khi hoàn thành)
+
+Xem profile cá nhân
+
+Trạng thái lớp:
+
+Upcoming
+
+Ongoing
+
+Completed
+
+Cancelled
+
+UI yêu cầu:
+
+Sidebar + Header
+
+Badge màu theo trạng thái
+
+Responsive
+
+Dark mode
+
+2️⃣ UI GIÁO VIÊN
+
+Dashboard:
+
+Tổng lớp đang dạy
+
+Tổng học viên
+
+Lớp Offline / Online / Hybrid
+
+Tỷ lệ hoàn thành
+
+Chức năng:
+
+Danh sách lớp phụ trách
+
+Xem danh sách học viên theo lớp
+
+Xem bài nộp
+
+Chấm điểm
+
+Thêm nhận xét
+
+Cập nhật trạng thái lớp
+
+Quản lý lịch dạy
+
+Xuất danh sách học viên (mock export)
+
+3️⃣ UI ADMIN (HỌC THUẬT)
+
+Dashboard:
+
+Tổng số lớp
+
+Tổng học viên
+
+Phân loại OFF / ONL / HYB
+
+Doanh thu mock
+
+Thống kê theo cơ sở
+
+Quản lý khóa học:
+
+Tạo / sửa / xóa khóa
+
+Tạo module
+
+Thêm tài liệu
+
+Quản lý lộ trình học
+
+Quản lý lớp:
+
+Tạo lớp
+
+Chọn:
+
+Cơ sở
+
+Khóa học
+
+LevelCode
+
+Hình thức
+
+Auto generate mã lớp
+
+Gán giảng viên
+
+Gán học viên
+
+Cập nhật trạng thái lớp
+
+Clone lớp
+
+Quản lý người dùng:
+
+Tạo tài khoản
+
+Phân quyền:
+
+Student
+
+Teacher
+
+Admin
+
+Sale
+
+Reset mật khẩu (mock)
+
+Lọc theo cơ sở
+
+4️⃣ UI CRM (KINH DOANH)
+
+Chức năng:
+
+Lead Management:
+
+Tạo lead
+
+Lưu thông tin:
+
+Tên
+
+SĐT
+
+Email
+
+Khóa quan tâm
+
+Cơ sở
+
+Nguồn (Facebook, Website…)
+
+Sale phụ trách
+
+Trạng thái
+
+Pipeline Kanban:
+
+New Lead
+
+Contacted
+
+Interested
+
+Deposit
+
+Paid
+
+Converted
+
+Chuyển Lead → Student:
+
+Tự tạo tài khoản
+
+Gán lớp
+
+Cập nhật trạng thái
+
+Báo cáo:
+
+Tổng lead
+
+Tỷ lệ chuyển đổi
+
+Doanh thu theo cơ sở
+
+Doanh thu theo khóa
+
+Hiệu suất sale
+
+5️⃣ LANDING PAGE (PUBLIC WEBSITE)
+
+Trang marketing chuyên nghiệp:
+
+Hero Section
+
+Giới thiệu trung tâm
+
+Danh sách khóa học
+
+Lộ trình nghề nghiệp
+
+Giảng viên
+
+Review học viên
+
+Blog
+
+FAQ
+
+CTA mạnh
+
+Form đăng ký tư vấn
+
+Admin có thể quản lý nội dung:
+
+Banner
+
+Thông tin khóa học
+
+Blog
+
+Giá
+
+Review
+
+CTA
+
+SEO metadata
+
+Yêu cầu:
+
+SEO-friendly structure
+
+Responsive
+
+Chuẩn landing page bán khóa học
+
+Tối ưu conversion
+
+🔐 PHÂN QUYỀN & ROUTING
+
+Role-based routing:
+
+/student/*
+
+/teacher/*
+
+/admin/*
+
+/crm/*
+
+/ (landing page public)
+
+Không cho truy cập sai role.
+
+🎨 UI/UX YÊU CẦU
+
+SaaS dashboard hiện đại
+
+Sidebar cố định
+
+Card thống kê
+
+Badge màu trạng thái:
+
+Ongoing = xanh
+
+Upcoming = vàng
+
+Completed = xám
+
+Cancelled = đỏ
+
+Icon riêng cho Offline / Online / Hybrid
+
+Component tái sử dụng
+
+Clean code
+
+Chuẩn scalable SaaS
+
+📈 ĐỊNH HƯỚNG MỞ RỘNG SAU NÀY
+
+Hệ thống phải sẵn sàng nâng cấp:
+
+Backend thật (Node / NestJS / Spring)
+
+Database (MongoDB / PostgreSQL)
+
+Thanh toán online
+
+Hóa đơn điện tử
+
+Tích hợp Zoom / Google Meet
+
+Email automation
+
+SMS automation
+
+Multi-language
+
+Franchise nhiều chi nhánh
+
+Mobile app
+
+API public
+
+BI dashboard
+
+Subscription model
+
+SaaS đa tenant

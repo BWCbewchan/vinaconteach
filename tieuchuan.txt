@@ -1,0 +1,210 @@
+Dưới đây là bảng định nghĩa bộ nhận diện màu sắc (Color Palette) chuyên nghiệp dành cho hệ thống Vinacons Tech. Bộ màu này được thiết kế để đảm bảo tính kỹ thuật, tin cậy (đặc thù ngành BIM/Revit) và sự hiện đại của một nền tảng SaaS Enterprise.
+
+---
+
+## 1. 🎨 Màu sắc Chủ đạo (Primary Brand Colors)
+
+Màu định danh thương hiệu, sử dụng cho Logo, nút bấm (CTA), và các thành phần quan trọng.
+
+| Tên biến | Mã màu | Mô tả | Ứng dụng |
+|----------|---------|-------|----------|
+| `--color-primary` | **#1152D4** | Royal Blue - Màu xanh hoàng gia, thể hiện tính chuyên nghiệp và công nghệ | Header, Button chính, Links |
+| `--color-primary-hover` | **#0E44B0** | Deep Royal Blue - Hover state đậm hơn | Hover buttons, Active states |
+| `--color-primary-light` | **#E7F0FF** | Light Blue Background | Background subtle, Highlights |
+| `--color-primary-dark` | **#0C3BA0** | Dark Blue | Dark mode primary |
+| `--color-accent` | **#00A8E8** | Cyan Focus - Màu xanh sáng nhấn mạnh | Notifications, Focus states, Icons online |
+| `--color-white` | **#FFFFFF** | Pure White | Logo background, Card backgrounds |
+
+---
+
+## 2. 🏷️ Màu sắc Phân hệ (System Module Labels)
+
+Dùng để phân biệt nhanh các module trong hệ thống (hiển thị ở góc phải màn hình).
+
+| Module | Biến | Mã màu | Biểu tượng | Mô tả |
+|--------|------|---------|------------|-------|
+| **LMS** | `--label-lms` | **#27AE60** (Green) | 🎓 | Hệ thống Đào tạo - Tăng trưởng & Giáo dục |
+| **CRM** | `--label-crm` | **#F2994A** (Orange) | 💼 | Quản trị Tuyển sinh - Năng lượng & Sales |
+| **Landing** | `--label-landing` | **#9B51E0** (Purple) | 🚀 | Trang chủ/Marketing - Sáng tạo & Branding |
+
+---
+
+## 3. ✅ Màu Trạng thái (Semantic Status Colors)
+
+Dùng cho Badge trạng thái lớp học, học viên, và thông báo hệ thống.
+
+| Trạng thái | Biến | Mã màu | Ý nghĩa | Sử dụng cho |
+|------------|------|---------|---------|-------------|
+| **Success** | `--status-success` | **#27AE60** | Thành công, Hoàn thành | Lớp đã hoàn thành, Đã đóng phí, Toast success |
+| **Warning** | `--status-warning` | **#F2C94C** | Cảnh báo, Chờ xử lý | Lớp đang chờ, Đủ sĩ số, Pending actions |
+| **Danger** | `--status-danger` | **#EB5757** | Lỗi, Nguy hiểm | Lớp đã hủy, Dropout, Error messages |
+| **Draft** | `--status-draft` | **#64748B** | Nháp, Không hoạt động | Bản nháp, Tạm dừng, Disabled states |
+
+---
+
+## 4. 🎭 Màu sắc Nền và Văn bản (Neutral Colors)
+
+Đảm bảo độ tương phản cao và accessibility (WCAG AA compliance).
+
+### Light Mode
+| Tên biến | Mã màu | Mô tả | Ứng dụng |
+|----------|---------|-------|----------|
+| `--bg-main` | **#F6F6F8** | Cool Gray Background | Nền chính toàn hệ thống |
+| `--surface-light` | **#FFFFFF** | Pure White | Card, Sidebar, Modal backgrounds |
+| `--text-main` | **#1E293B** | Slate 800 | Tiêu đề chính, Text quan trọng |
+| `--text-muted` / `--text-sub` | **#64748B** | Slate 500 | Text phụ, Descriptions, Placeholders |
+| `--border-color` | **#E2E8F0** | Slate 200 | Borders, Dividers, Input borders |
+
+### Dark Mode
+| Tên biến | Mã màu | Mô tả | Ứng dụng |
+|----------|---------|-------|----------|
+| `--bg-dark` | **#101622** | Deep Navy | Nền chính dark mode |
+| `--surface-dark` | **#1A2233** | Dark Surface | Card backgrounds dark mode |
+| `--text-main` (dark) | **#F1F5F9** | Light Gray | Text chính trong dark mode |
+| `--text-muted` (dark) | **#94A3B8** | Muted Gray | Text phụ trong dark mode |
+| `--border-color-dark` | **#334155** | Dark Border | Borders trong dark mode |
+
+---
+
+## 5. 📚 Biểu tượng Hình thức Học (Learning Mode Icons)
+
+| Hình thức | Icon | Màu | Biến | Mô tả |
+|-----------|------|-----|------|-------|
+| **Offline** | 🏫 | #1152D4 | `--icon-offline` | Học tại trung tâm (Primary Blue) |
+| **Online** | 💻 | #00A8E8 | `--icon-online` | Học từ xa (Cyan Accent) |
+| **Hybrid** | 🔄 | Gradient | `--icon-hybrid` | Kết hợp (Gradient Blue → Cyan) |
+
+**Gradient Hybrid:**
+```css
+background: linear-gradient(135deg, #1152D4 0%, #00A8E8 100%);
+```
+
+---
+
+## 6. 🎯 Quy tắc Áp dụng (UI Guidelines)
+
+### Tỷ lệ Màu (60-30-10 Rule)
+- **60%** - Màu nền (Neutral: White, Light Gray)
+- **30%** - Màu văn bản và bổ trợ (Text colors, Borders)
+- **10%** - Màu chủ đạo (Primary Blue) cho điểm nhấn (CTA, Active states)
+
+### Logo & Branding
+- Logo luôn đặt trên nền **trắng (#FFFFFF)** để đảm bảo nhận diện cao nhất
+- Khoảng cách tối thiểu xung quanh logo: 24px
+- Không thay đổi màu logo trừ trường hợp dark mode
+
+### Accessibility Standards
+- Tương phản tối thiểu: **4.5:1** cho text thông thường
+- Tương phản tối thiểu: **3:1** cho text lớn (≥18px)
+- Tuân thủ WCAG 2.1 Level AA
+
+### Dark Mode
+- Tự động chuyển đổi khi user bật Dark Mode
+- Nền chính: `#101622` (Deep Navy)
+- Card/Surface: `#1A2233` (Dark Surface)
+- Primary color giữ nguyên để nhận diện thương hiệu
+
+---
+
+## 7. 🎨 Typography & Effects
+
+| Thuộc tính | Giá trị | Mô tả |
+|------------|---------|-------|
+| `--font-family` | 'Space Grotesk', system-ui, sans-serif | Font chính của hệ thống |
+| `--shadow-sm` | 0 1px 2px rgba(0,0,0,0.05) | Shadow nhỏ |
+| `--shadow-md` | 0 4px 6px rgba(0,0,0,0.07) | Shadow trung bình |
+| `--shadow-lg` | 0 10px 15px rgba(0,0,0,0.1) | Shadow lớn (cards) |
+| `--shadow-xl` | 0 20px 25px rgba(0,0,0,0.15) | Shadow rất lớn (modals) |
+| `--radius` | 0.25rem (4px) | Border radius nhỏ |
+| `--radius-lg` | 0.5rem (8px) | Border radius trung bình |
+| `--radius-xl` | 0.75rem (12px) | Border radius lớn |
+| `--radius-2xl` | 1rem (16px) | Border radius rất lớn |
+
+---
+
+## 8. 🔔 Toast & Alert Colors
+
+| Component | Type | Border Color | Background | Text Color |
+|-----------|------|--------------|------------|------------|
+| Toast | Success | `--status-success` | White | `--text-main` |
+| Toast | Error | `--status-danger` | White | `--text-main` |
+| Toast | Warning | `--status-warning` | White | `--text-main` |
+| Toast | Info | `--color-accent` | White | `--text-main` |
+| Alert | Success | #C8E6C9 | #E8F5E9 | #2E7D32 |
+| Alert | Warning | #FFF9C4 | #FFFDE7 | #F57F17 |
+| Alert | Danger | #FFCDD2 | #FFEBEE | #C62828 |
+
+**Toast Config:**
+- Width: `340px`
+- Shadow: `0 8px 24px rgba(0,0,0,0.12)`
+- Border-left: `4px solid`
+- Animation: `slideIn 0.3s ease`
+- Position: Fixed top-right (24px from edges)
+
+---
+
+## 📦 Summary - Variables Quick Reference
+
+Để sử dụng trong code, copy đoạn này vào `globals.css`:
+
+```css
+:root {
+  /* Brand Colors */
+  --color-primary: #1152D4;
+  --color-primary-hover: #0E44B0;
+  --color-primary-light: #E7F0FF;
+  --color-primary-dark: #0C3BA0;
+  --color-accent: #00A8E8;
+  --color-white: #FFFFFF;
+  
+  /* System Labels */
+  --label-lms: #27AE60;
+  --label-crm: #F2994A;
+  --label-landing: #9B51E0;
+  
+  /* Status Colors */
+  --status-success: #27AE60;
+  --status-warning: #F2C94C;
+  --status-danger: #EB5757;
+  --status-draft: #64748B;
+  
+  /* Neutral Colors - Light Mode */
+  --bg-main: #F6F6F8;
+  --surface-light: #FFFFFF;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --text-sub: #64748B;
+  --border-color: #E2E8F0;
+  
+  /* Dark Mode */
+  --bg-dark: #101622;
+  --surface-dark: #1A2233;
+  --border-color-dark: #334155;
+  
+  /* Icons */
+  --icon-offline: var(--color-primary);
+  --icon-online: var(--color-accent);
+  --icon-hybrid: linear-gradient(135deg, #1152D4 0%, #00A8E8 100%);
+  
+  /* UI Config */
+  --font-family: 'Space Grotesk', system-ui, sans-serif;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --toast-width: 340px;
+  --toast-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  --alert-radius: 12px;
+  --transition-speed: 0.3s;
+}
+```
+
+---
+
+**✅ Bộ màu này đã được đồng bộ với code implementation trong `globals.css`**
+**📅 Cập nhật lần cuối: 13/02/2026**
+**🔗 File áp dụng: `app/globals.css`**
