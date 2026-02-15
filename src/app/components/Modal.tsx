@@ -65,30 +65,27 @@ export const Modal: React.FC<ModalProps> = ({
       <DialogContent
         className={cn(
             sizeClasses[size], 
-            "gap-0 p-0 overflow-hidden", // Reset padding to handle header/footer layout manually if needed, or use standard
+            "gap-0 p-0 overflow-hidden bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-2xl rounded-xl",
             className
         )}
         // Prevent closing if closeOnOverlay is false
         onPointerDownOutside={(e) => {
             if (!closeOnOverlay) e.preventDefault();
         }}
-        onEscapeKeyDown={(e) => {
-             // Optional: if we want to prevent escape closing too? usually not requested.
-        }}
       >
         {(title || description) && (
-             <DialogHeader className="p-6 pb-2">
-                {title && <DialogTitle>{title}</DialogTitle>}
-                {description && <DialogDescription>{description}</DialogDescription>}
+             <DialogHeader className="p-6 pb-2 border-b border-slate-50 dark:border-slate-900/50">
+                {title && <DialogTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">{title}</DialogTitle>}
+                {description && <DialogDescription className="text-slate-500 dark:text-slate-400 mt-1">{description}</DialogDescription>}
              </DialogHeader>
         )}
         
-        <div className={cn("p-6", (title || description) && "pt-2", footer && "pb-2")}>
+        <div className={cn("p-6", (title || description) && "pt-6", footer && "pb-4")}>
             {children}
         </div>
 
         {footer && (
-            <DialogFooter className="p-6 pt-2">
+            <DialogFooter className="p-6 pt-4 border-t border-slate-50 dark:border-slate-900/50 bg-slate-50/50 dark:bg-slate-900/20">
                 {footer}
             </DialogFooter>
         )}

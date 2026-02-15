@@ -55,24 +55,24 @@ export const Avatar: React.FC<AvatarProps> = ({
     };
 
     const dotSize = {
-        sm: "w-2 h-2 border",
+        sm: "w-2 h-2 border-2",
         md: "w-2.5 h-2.5 border-2",
         lg: "w-3 h-3 border-2",
-        xl: "w-3.5 h-3.5 border-2",
+        xl: "w-4 h-4 border-2",
     };
 
     return (
-        <div className={cn("relative inline-flex", className)}>
-            <UiAvatar className={cn(sizeClasses[size])}>
+        <div className={cn("relative inline-flex group", className)}>
+            <UiAvatar className={cn(sizeClasses[size], "border border-slate-100 dark:border-slate-800 shadow-sm")}>
                 <AvatarImage src={src} alt={alt} className="object-cover" />
-                <AvatarFallback className="bg-primary/10 text-primary font-semibold">
-                    {name ? getInitials(name) : <User className="w-1/2 h-1/2" />}
+                <AvatarFallback className="bg-primary/10 text-primary font-bold">
+                    {name ? getInitials(name) : <User className="w-1/2 h-1/2 opacity-70" />}
                 </AvatarFallback>
             </UiAvatar>
             {status && (
                 <span
                     className={cn(
-                        "absolute bottom-0 right-0 rounded-full border-white",
+                        "absolute bottom-0 right-0 rounded-full border-white dark:border-slate-950 shadow-sm",
                         statusClasses[status],
                         dotSize[size]
                     )}

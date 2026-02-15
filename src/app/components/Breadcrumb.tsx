@@ -1,9 +1,21 @@
 "use client";
 
+import * as React from "react";
 import { cn } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import {
+    Breadcrumb as BreadcrumbRoot,
+    BreadcrumbItem as BreadcrumbItemUI,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
+/**
+ * @deprecated Use Breadcrumb primitives from @/components/ui/breadcrumb instead
+ */
 export interface BreadcrumbItem {
     /** Label text */
     label: string;
@@ -13,6 +25,9 @@ export interface BreadcrumbItem {
     icon?: React.ReactNode;
 }
 
+/**
+ * @deprecated Use Breadcrumb primitives from @/components/ui/breadcrumb instead
+ */
 export interface BreadcrumbProps {
     /** Breadcrumb items */
     items: BreadcrumbItem[];
@@ -23,7 +38,8 @@ export interface BreadcrumbProps {
 }
 
 /**
- * Breadcrumb navigation component
+ * @deprecated Use Breadcrumb primitives from @/components/ui/breadcrumb instead
+ * Breadcrumb navigation component wrapper for backward compatibility
  */
 export function Breadcrumb({
     items,
@@ -37,32 +53,40 @@ export function Breadcrumb({
     }[separator];
 
     return (
-        <nav aria-label="Breadcrumb" className={cn("flex items-center", className)}>
-            <ol className="flex items-center gap-1.5 text-sm">
+        <BreadcrumbRoot className={className}>
+            <BreadcrumbList>
                 {items.map((item, index) => {
                     const isLast = index === items.length - 1;
 
                     return (
-                        <li key={index} className="flex items-center gap-1.5">
-                            {index > 0 && separatorElement}
-                            {isLast ? (
-                                <span className="flex items-center gap-1.5 font-medium text-slate-900">
-                                    {item.icon}
-                                    {item.label}
-                                </span>
-                            ) : (
-                                <Link
-                                    href={item.href || "#"}
-                                    className="flex items-center gap-1.5 text-slate-500 hover:text-[#1152D4] transition-colors"
-                                >
-                                    {item.icon}
-                                    {item.label}
-                                </Link>
+                        <React.Fragment key={index}>
+                            {index > 0 && (
+                                <BreadcrumbSeparator>
+                                    {separatorElement}
+                                </BreadcrumbSeparator>
                             )}
-                        </li>
+                            <BreadcrumbItemUI>
+                                {isLast ? (
+                                    <BreadcrumbPage className="flex items-center gap-1.5">
+                                        {item.icon}
+                                        {item.label}
+                                    </BreadcrumbPage>
+                                ) : (
+                                    <BreadcrumbLink
+                                        asChild
+                                        className="flex items-center gap-1.5 text-slate-500 hover:text-[#1152D4] transition-colors"
+                                    >
+                                        <Link href={item.href || "#"}>
+                                            {item.icon}
+                                            {item.label}
+                                        </Link>
+                                    </BreadcrumbLink>
+                                )}
+                            </BreadcrumbItemUI>
+                        </React.Fragment>
                     );
                 })}
-            </ol>
-        </nav>
+            </BreadcrumbList>
+        </BreadcrumbRoot>
     );
 }

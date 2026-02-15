@@ -79,17 +79,17 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
                 {label && (
                     <label
                         htmlFor={inputId}
-                        className="block text-sm font-medium text-slate-700 mb-1.5"
+                        className="block text-sm font-bold text-slate-900 dark:text-slate-100 mb-2"
                     >
                         {label}
                     </label>
                 )}
                 <div
                     className={cn(
-                        "inline-flex items-center rounded-lg border overflow-hidden",
+                        "inline-flex items-center rounded-xl border overflow-hidden transition-all duration-200",
                         error
-                            ? "border-red-300 focus-within:ring-2 focus-within:ring-red-200"
-                            : "border-slate-300 focus-within:ring-2 focus-within:ring-[#1152D4]/30 focus-within:border-[#1152D4]",
+                            ? "border-red-300 ring-4 ring-red-500/10"
+                            : "border-slate-200 dark:border-slate-800 focus-within:ring-4 focus-within:ring-primary/10 focus-within:border-primary",
                         disabled && "opacity-50 pointer-events-none"
                     )}
                 >
@@ -99,7 +99,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
                         disabled={disabled || value <= min}
                         className={cn(
                             buttonSize,
-                            "flex items-center justify-center bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors border-r border-slate-300",
+                            "flex items-center justify-center bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary transition-all border-r border-slate-200 dark:border-slate-800",
                             "disabled:opacity-30 disabled:cursor-not-allowed"
                         )}
                     >
@@ -117,7 +117,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
                         disabled={disabled}
                         className={cn(
                             sizeClasses,
-                            "w-16 text-center bg-white text-slate-900 font-medium outline-none",
+                            "w-20 text-center bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-bold outline-none",
                             "[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         )}
                         {...props}
@@ -128,7 +128,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
                         disabled={disabled || value >= max}
                         className={cn(
                             buttonSize,
-                            "flex items-center justify-center bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors border-l border-slate-300",
+                            "flex items-center justify-center bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary transition-all border-l border-slate-200 dark:border-slate-800",
                             "disabled:opacity-30 disabled:cursor-not-allowed"
                         )}
                     >
@@ -136,10 +136,12 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
                     </button>
                 </div>
                 {error && (
-                    <p className="text-xs text-red-500 mt-1">{error}</p>
+                    <p className="text-xs font-bold text-red-500 mt-2 flex items-center gap-1.5">
+                        <span className="w-1 h-1 rounded-full bg-red-500" /> {error}
+                    </p>
                 )}
                 {helperText && !error && (
-                    <p className="text-xs text-slate-500 mt-1">{helperText}</p>
+                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2">{helperText}</p>
                 )}
             </div>
         );

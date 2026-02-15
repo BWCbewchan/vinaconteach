@@ -14,7 +14,7 @@ export interface CheckboxProps
     /** Size - ignored in new implementation */
     size?: "sm" | "md" | "lg";
     /** OnChange compatibility */
-    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onChange?: (e: any) => void;
 }
 
 /**
@@ -44,27 +44,28 @@ export const Checkbox = forwardRef<React.ElementRef<typeof UiCheckbox>, Checkbox
         };
 
         return (
-            <div className={cn("flex items-start gap-3 cursor-pointer group", className)}>
+            <div className={cn("flex items-start gap-2.5 cursor-pointer group", className)}>
                 <div className="flex items-center h-5">
                     <UiCheckbox
                         ref={ref}
                         id={checkboxId}
                         onCheckedChange={handleCheckedChange}
+                        className="border-slate-300 dark:border-slate-700 data-[state=checked]:bg-primary data-[state=checked]:border-primary transition-all"
                         {...props}
                     />
                 </div>
                 {(label || description) && (
-                    <div className="grid gap-1.5 leading-none">
+                    <div className="grid gap-1 leading-none">
                         {label && (
                             <Label
                                 htmlFor={checkboxId}
-                                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                className="text-sm font-medium text-slate-900 dark:text-slate-100 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
                             >
                                 {label}
                             </Label>
                         )}
                         {description && (
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-[13px] text-slate-500 dark:text-slate-400">
                                 {description}
                             </p>
                         )}

@@ -59,11 +59,11 @@ export const Alert: React.FC<AlertProps> = ({
     }
 
     return (
-        <UiAlert variant={uiVariant} className={cn(className)}>
+        <UiAlert variant={uiVariant} className={cn("bg-white dark:bg-slate-950", className)}>
             <Icon className="h-4 w-4" />
             <div className="flex-1">
-                {title && <AlertTitle>{title}</AlertTitle>}
-                <AlertDescription>{children}</AlertDescription>
+                {title && <AlertTitle className="font-semibold text-slate-900 dark:text-slate-100">{title}</AlertTitle>}
+                <AlertDescription className="text-slate-600 dark:text-slate-400">{children}</AlertDescription>
             </div>
             {closable && (
                 <button
@@ -71,7 +71,7 @@ export const Alert: React.FC<AlertProps> = ({
                         setVisible(false);
                         onClose?.();
                     }}
-                    className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                    className="absolute right-3 top-3 rounded-md p-1 opacity-50 transition-opacity hover:opacity-100 hover:bg-slate-100 dark:hover:bg-slate-800"
                     aria-label="Close"
                 >
                     <X className="h-4 w-4" />

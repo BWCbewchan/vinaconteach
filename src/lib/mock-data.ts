@@ -1,4 +1,4 @@
-import { BookOpen, Building2, Calendar, CheckCircle2, ClipboardList, CreditCard, FileText, GraduationCap, LayoutDashboard, LineChart, MapPin, RefreshCw, Settings, Shield, Ticket, User, Users } from "lucide-react";
+import { BookOpen, Building2, Calendar, CheckCircle2, ClipboardList, CreditCard, FileText, Globe, GraduationCap, LayoutDashboard, LineChart, MapPin, RefreshCw, Settings, Shield, Ticket, User, Users } from "lucide-react";
 
 // =============================================
 // INTERFACES
@@ -21,6 +21,10 @@ export interface UserData {
     role: 'student' | 'teacher' | 'admin' | 'sale';
     roleId?: string; // custom Role id
     avatar?: string;
+    bio?: string;
+    education?: { degree: string; school: string; year: string }[];
+    experience?: { position: string; company: string; duration: string }[];
+    specialties?: string[];
 }
 
 export interface Course {
@@ -28,6 +32,7 @@ export interface Course {
     code: string;
     title: string;
     description: string;
+    fullDescription?: string;
     level: 'Basic' | 'Advanced' | 'Professional';
     thumbnail: string;
     price: number;
@@ -35,6 +40,9 @@ export interface Course {
     totalStudents: number;
     rating: number;
     modules: number;
+    benefits?: string[];
+    curriculumOverview?: { title: string; content: string }[];
+    targetAudience?: string[];
 }
 
 export interface ClassSchedule {
@@ -312,31 +320,51 @@ export const branches: Branch[] = [
 // USERS (Update with R&D)
 // =============================================
 export const users: UserData[] = [
-    { id: 'u18', name: 'R&D User (Tuan)', email: 'rnd.tuan@vinacon.edu.vn', phone: '0988888888', address: 'VP Vinacon', facebook: '', status: 'active', role: 'admin', roleId: 'role6', avatar: 'https://i.pravatar.cc/150?img=18' },
+    { id: 'u18', name: 'R&D User (Tuan)', email: 'rnd.tuan@vinacon.edu.vn', phone: '0988888888', address: 'VP Vinacon', facebook: '', status: 'active', role: 'admin', roleId: 'role6', avatar: 'https://ui-avatars.com/api/?name=Tuan&background=random' },
     // Students
-    { id: 'u1', name: 'Nguyen Van A', email: 'nguyenvana@gmail.com', phone: '0901234567', address: '12 Nguyen Trai, Q1, HCM', facebook: 'fb.com/nguyenvana', status: 'active', role: 'student', avatar: 'https://i.pravatar.cc/150?img=1' },
-    { id: 'u5', name: 'Pham Thi E', email: 'phamthie@gmail.com', phone: '0905678901', address: '45 Le Van Sy, Q3, HCM', facebook: 'fb.com/phamthie', status: 'active', role: 'student', avatar: 'https://i.pravatar.cc/150?img=5' },
-    { id: 'u6', name: 'Vo Van F', email: 'vovanf@gmail.com', phone: '0906789012', address: '78 Tran Hung Dao, Q5, HCM', facebook: 'fb.com/vovanf', status: 'active', role: 'student', avatar: 'https://i.pravatar.cc/150?img=6' },
-    { id: 'u7', name: 'Dang Thi G', email: 'dangthig@gmail.com', phone: '0907890123', address: '234 Ly Thuong Kiet, HN', facebook: 'fb.com/dangthig', status: 'active', role: 'student', avatar: 'https://i.pravatar.cc/150?img=7' },
-    { id: 'u8', name: 'Bui Van H', email: 'buivanh@gmail.com', phone: '0908901234', address: '567 Nguyen Van Linh, DN', facebook: 'fb.com/buivanh', status: 'inactive', role: 'student', avatar: 'https://i.pravatar.cc/150?img=8' },
-    { id: 'u9', name: 'Hoang Thi I', email: 'hoangthii@gmail.com', phone: '0909012345', address: '89 Bach Dang, DN', facebook: 'fb.com/hoangthii', status: 'active', role: 'student', avatar: 'https://i.pravatar.cc/150?img=9' },
-    { id: 'u13', name: 'Tran Van M', email: 'tranvanm@gmail.com', phone: '0913456789', address: '111 Hai Ba Trung, Q1, HCM', facebook: 'fb.com/tranvanm', status: 'active', role: 'student', avatar: 'https://i.pravatar.cc/150?img=13' },
-    { id: 'u14', name: 'Le Thi N', email: 'lethin@gmail.com', phone: '0914567890', address: '222 Phan Xich Long, PN, HCM', facebook: 'fb.com/lethin', status: 'active', role: 'student', avatar: 'https://i.pravatar.cc/150?img=14' },
-    { id: 'u15', name: 'Nguyen Van O', email: 'nguyenvano@gmail.com', phone: '0915678901', address: '333 Cach Mang T8, Q10, HCM', facebook: 'fb.com/nguyenvano', status: 'inactive', role: 'student', avatar: 'https://i.pravatar.cc/150?img=15' },
-    { id: 'u16', name: 'Phan Thi P', email: 'phanthip@gmail.com', phone: '0916789012', address: '444 Le Dai Hanh, HN', facebook: 'fb.com/phanthip', status: 'active', role: 'student', avatar: 'https://i.pravatar.cc/150?img=16' },
+    { id: 'u1', name: 'Nguyen Van A', email: 'nguyenvana@gmail.com', phone: '0901234567', address: '12 Nguyen Trai, Q1, HCM', facebook: 'fb.com/nguyenvana', status: 'active', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Nguyen+Van+A&background=random' },
+    { id: 'u5', name: 'Pham Thi E', email: 'phamthie@gmail.com', phone: '0905678901', address: '45 Le Van Sy, Q3, HCM', facebook: 'fb.com/phamthie', status: 'active', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Pham+Thi+E&background=random' },
+    { id: 'u6', name: 'Vo Van F', email: 'vovanf@gmail.com', phone: '0906789012', address: '78 Tran Hung Dao, Q5, HCM', facebook: 'fb.com/vovanf', status: 'active', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Vo+Van+F&background=random' },
+    { id: 'u7', name: 'Dang Thi G', email: 'dangthig@gmail.com', phone: '0907890123', address: '234 Ly Thuong Kiet, HN', facebook: 'fb.com/dangthig', status: 'active', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Dang+Thi+G&background=random' },
+    { id: 'u8', name: 'Bui Van H', email: 'buivanh@gmail.com', phone: '0908901234', address: '567 Nguyen Van Linh, DN', facebook: 'fb.com/buivanh', status: 'inactive', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Bui+Van+H&background=random' },
+    { id: 'u9', name: 'Hoang Thi I', email: 'hoangthii@gmail.com', phone: '0909012345', address: '89 Bach Dang, DN', facebook: 'fb.com/hoangthii', status: 'active', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Hoang+Thi+I&background=random' },
+    { id: 'u13', name: 'Tran Van M', email: 'tranvanm@gmail.com', phone: '0913456789', address: '111 Hai Ba Trung, Q1, HCM', facebook: 'fb.com/tranvanm', status: 'active', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Tran+Van+M&background=random' },
+    { id: 'u14', name: 'Le Thi N', email: 'lethin@gmail.com', phone: '0914567890', address: '222 Phan Xich Long, PN, HCM', facebook: 'fb.com/lethin', status: 'active', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Le+Thi+N&background=random' },
+    { id: 'u15', name: 'Nguyen Van O', email: 'nguyenvano@gmail.com', phone: '0915678901', address: '333 Cach Mang T8, Q10, HCM', facebook: 'fb.com/nguyenvano', status: 'inactive', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Nguyen+Van+O&background=random' },
+    { id: 'u16', name: 'Phan Thi P', email: 'phanthip@gmail.com', phone: '0916789012', address: '444 Le Dai Hanh, HN', facebook: 'fb.com/phanthip', status: 'active', role: 'student', avatar: 'https://ui-avatars.com/api/?name=Phan+Thi+P&background=random' },
 
     // Teachers
-    { id: 'u2', name: 'Tran Thi B', email: 'tranthib@vinacon.edu.vn', phone: '0912345678', address: '56 Vo Van Tan, Q3, HCM', facebook: 'fb.com/tranthib', status: 'active', role: 'teacher', avatar: 'https://i.pravatar.cc/150?img=2' },
-    { id: 'u10', name: 'Nguyen Hoang K', email: 'nguyenhoangk@vinacon.edu.vn', phone: '0910123456', address: '12 Hoang Hoa Tham, HN', facebook: 'fb.com/nguyenhoangk', status: 'active', role: 'teacher', avatar: 'https://i.pravatar.cc/150?img=10' },
-    { id: 'u11', name: 'Le Minh L', email: 'leminhl@vinacon.edu.vn', phone: '0911234567', address: '34 Phan Dang Luu, BT, HCM', facebook: 'fb.com/leminhl', status: 'inactive', role: 'teacher', avatar: 'https://i.pravatar.cc/150?img=11' },
-    { id: 'u17', name: 'Vu Quoc Q', email: 'vuquocq@vinacon.edu.vn', phone: '0917890123', address: '55 Nguyen Du, HN', facebook: 'fb.com/vuquocq', status: 'active', role: 'teacher', avatar: 'https://i.pravatar.cc/150?img=17' },
+    {
+        id: 'u2',
+        name: 'Trần Thị B',
+        email: 'tranthib@vinacon.edu.vn',
+        phone: '0912345678',
+        address: '56 Võ Văn Tần, Q3, HCM',
+        facebook: 'fb.com/tranthib',
+        status: 'active',
+        role: 'teacher',
+        avatar: 'https://ui-avatars.com/api/?name=Tran+Thi+B&background=random',
+        bio: 'Chuyên gia BIM với hơn 10 năm kinh nghiệm triển khai các dự án quy mô lớn.',
+        education: [
+            { degree: 'Thạc sĩ Kiến trúc', school: 'Đại học Kiến trúc TP.HCM', year: '2015' },
+            { degree: 'Chứng chỉ BIM Manager Quốc tế', school: 'Autodesk', year: '2018' }
+        ],
+        experience: [
+            { position: 'BIM Manager', company: 'Coteccons', duration: '2018 - Nay' },
+            { position: 'Kiến trúc sư chủ trì', company: 'Hòa Bình Corp', duration: '2015 - 2018' }
+        ],
+        specialties: ['Revit Architecture', 'BIM Coordination', 'Project Management']
+    },
+    { id: 'u10', name: 'Nguyen Hoang K', email: 'nguyenhoangk@vinacon.edu.vn', phone: '0910123456', address: '12 Hoang Hoa Tham, HN', facebook: 'fb.com/nguyenhoangk', status: 'active', role: 'teacher', avatar: 'https://ui-avatars.com/api/?name=Nguyen+Hoang+K&background=random' },
+    { id: 'u11', name: 'Le Minh L', email: 'leminhl@vinacon.edu.vn', phone: '0911234567', address: '34 Phan Dang Luu, BT, HCM', facebook: 'fb.com/leminhl', status: 'inactive', role: 'teacher', avatar: 'https://ui-avatars.com/api/?name=Le+Minh+L&background=random' },
+    { id: 'u17', name: 'Vu Quoc Q', email: 'vuquocq@vinacon.edu.vn', phone: '0917890123', address: '55 Nguyen Du, HN', facebook: 'fb.com/vuquocq', status: 'active', role: 'teacher', avatar: 'https://ui-avatars.com/api/?name=Vu+Quoc+Q&background=random' },
 
     // Admin
-    { id: 'u3', name: 'Admin User', email: 'admin@vinacon.edu.vn', phone: '0920000001', address: 'Vinacon HQ, Q1, HCM', facebook: '', status: 'active', role: 'admin', roleId: 'role1', avatar: 'https://i.pravatar.cc/150?img=3' },
+    { id: 'u3', name: 'Admin User', email: 'admin@vinacon.edu.vn', phone: '0920000001', address: 'Vinacon HQ, Q1, HCM', facebook: '', status: 'active', role: 'admin', roleId: 'role1', avatar: 'https://ui-avatars.com/api/?name=Admin+User&background=random' },
 
     // Sales
-    { id: 'u4', name: 'Sales Rep (Lan)', email: 'sales.lan@vinacon.edu.vn', phone: '0930000001', address: '12 Nguyen Hue, Q1, HCM', facebook: 'fb.com/saleslan', status: 'active', role: 'sale', roleId: 'role4', avatar: 'https://i.pravatar.cc/150?img=4' },
-    { id: 'u12', name: 'Sales Rep (Minh)', email: 'sales.minh@vinacon.edu.vn', phone: '0930000002', address: '99 Le Loi, Q1, HCM', facebook: 'fb.com/salesminh', status: 'active', role: 'sale', roleId: 'role4', avatar: 'https://i.pravatar.cc/150?img=12' },
+    { id: 'u4', name: 'Sales Rep (Lan)', email: 'sales.lan@vinacon.edu.vn', phone: '0930000001', address: '12 Nguyen Hue, Q1, HCM', facebook: 'fb.com/saleslan', status: 'active', role: 'sale', roleId: 'role4', avatar: 'https://ui-avatars.com/api/?name=Sale+Lan&background=random' },
+    { id: 'u12', name: 'Sales Rep (Minh)', email: 'sales.minh@vinacon.edu.vn', phone: '0930000002', address: '99 Le Loi, Q1, HCM', facebook: 'fb.com/salesminh', status: 'active', role: 'sale', roleId: 'role4', avatar: 'https://ui-avatars.com/api/?name=Sale+Minh&background=random' },
 ];
 
 // =============================================
@@ -346,30 +374,86 @@ export const courses: Course[] = [
     {
         id: 'c1', code: 'RVT', title: 'Revit Architecture Masterclass',
         description: 'Comprehensive guide to Revit Architecture from basic to advanced.',
+        fullDescription: 'Khóa học Revit Architecture Masterclass được thiết kế để cung cấp cho học viên những kiến thức từ cơ bản đến nâng cao về BIM và phần mềm Revit. Học viên sẽ được hướng dẫn qua các dự án thực tế, từ việc thiết lập dự án ban đầu đến việc triển khai hồ sơ bản vẽ thi công hoàn chỉnh.',
         level: 'Professional',
-        thumbnail: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&auto=format&fit=crop&q=60',
-        price: 5000000, duration: '3 months', totalStudents: 120, rating: 4.8, modules: 12
+        thumbnail: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&auto=format&fit=crop&q=60',
+        price: 5000000, duration: '3 tháng', totalStudents: 120, rating: 4.8, modules: 12,
+        benefits: [
+            'Làm chủ công cụ Revit Architecture 2024',
+            'Hiểu sâu về quy trình phối hợp BIM',
+            'Triển khai hồ sơ kỹ thuật thi công chuyên nghiệp',
+            'Cấp chứng chỉ hoàn thành từ Vinacon Tech'
+        ],
+        curriculumOverview: [
+            { title: 'Chương 1: Giới thiệu về BIM và Revit', content: 'Khái niệm BIM, giao diện Revit, thiết lập dự án ban đầu.' },
+            { title: 'Chương 2: Dựng hình kiến trúc cơ bản', content: 'Tường, cột, sàn, mái, cửa đi và cửa sổ.' },
+            { title: 'Chương 3: Family và thư viện', content: 'Cách tạo và quản lý các Family 2D và 3D.' },
+            { title: 'Chương 4: Triển khai hồ sơ bản vẽ', content: 'Tạo View, Sheet, Annotations và xuất file.' }
+        ],
+        targetAudience: ['Sinh viên ngành xây dựng, kiến trúc', 'Kỹ sư, kiến trúc sư muốn chuyển đổi sang BIM', 'Người muốn nâng cao kỹ năng triển khai dự án']
     },
     {
         id: 'c2', code: 'DYN', title: 'Dynamo Visual Programming',
         description: 'Automate your Revit workflows with Dynamo.',
+        fullDescription: 'Dynamo là công cụ lập trình trực quan mạnh mẽ giúp tự động hóa các tác vụ lặp đi lặp lại trong Revit. Khóa học này giúp bạn tư duy thuật toán và xây dựng các script hỗ trợ công việc nhanh chóng và chính xác hơn.',
         level: 'Advanced',
-        thumbnail: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&auto=format&fit=crop&q=60',
-        price: 3500000, duration: '2 months', totalStudents: 85, rating: 4.9, modules: 8
+        thumbnail: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=60',
+        price: 3500000, duration: '2 tháng', totalStudents: 85, rating: 4.9, modules: 8,
+        benefits: [
+            'Tự động hóa các tác vụ Revit phức tạp',
+            'Tư duy lập trình trực quan chuyên nghiệp',
+            'Tạo các script xử lý dữ liệu hàng loạt',
+            'Tiết kiệm 50-70% thời gian triển khai dự án'
+        ],
+        curriculumOverview: [
+            { title: 'Chương 1: Tư duy lập trình trực quan', content: 'Cấu trúc Dynamo, Nodes, Wires và cách quản lý dữ liệu.' },
+            { title: 'Chương 2: Xử lý List và Logic', content: 'Các phép toán trên danh sách, lọc và sắp xếp dữ liệu.' },
+            { title: 'Chương 3: Tương tác với Revit Elements', content: 'Get/Set Parameters, tạo Element tự động.' },
+            { title: 'Chương 4: Dự án thực tế', content: 'Xây dựng các script tự động hóa đặt dầm, sàn, ghi chú.' }
+        ],
+        targetAudience: ['Kỹ sư, kiến trúc sư đã sử dụng Revit', 'BIM Coordinator, BIM Manager', 'Người muốn tối ưu hóa quy trình làm việc']
     },
     {
         id: 'c3', code: 'ACAD', title: 'AutoCAD Professional',
         description: 'Master 2D drafting and 3D modeling with AutoCAD.',
+        fullDescription: 'Khóa học AutoCAD Professional cung cấp kỹ năng vẽ kỹ thuật 2D chuẩn quốc tế và làm quen với mô hình 3D cơ bản. Đây là nền tảng không thể thiếu cho bất kỳ ai làm việc trong ngành kỹ thuật.',
         level: 'Basic',
-        thumbnail: 'https://images.unsplash.com/photo-1581094794329-cd1096a7a7e6?w=800&auto=format&fit=crop&q=60',
-        price: 2500000, duration: '1.5 months', totalStudents: 300, rating: 4.7, modules: 6
+        thumbnail: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&auto=format&fit=crop&q=60',
+        price: 2500000, duration: '1.5 tháng', totalStudents: 300, rating: 4.7, modules: 6,
+        benefits: [
+            'Sử dụng thành thạo AutoCAD 2D/3D',
+            'Kỹ năng trình bày bản vẽ đúng tiêu chuẩn',
+            'Quản lý Layer, Block, Xref chuyên nghiệp',
+            'Tốc độ vẽ và xử lý bản vẽ nhanh chóng'
+        ],
+        curriculumOverview: [
+            { title: 'Chương 1: Công cụ vẽ và hiệu chỉnh 2D', content: 'Lệnh vẽ cơ bản, truy bắt điểm, quản lý lớp.' },
+            { title: 'Chương 2: Ghi chú và Kích thước', content: 'Text style, Dimension style, Table và Leader.' },
+            { title: 'Chương 3: Quản lý bản vẽ nâng cao', content: 'Dynamic Block, Sheet Set Manager, Xref.' },
+            { title: 'Chương 4: In ấn và xuất bản', content: 'Thiết lập Layout, Plot style và xuất PDF.' }
+        ],
+        targetAudience: ['Người mới bắt đầu học vẽ kỹ thuật', 'Kỹ thuật viên, công nhân kỹ thuật', 'Sinh viên năm nhất các khối ngành kỹ thuật']
     },
     {
         id: 'c4', code: 'NAV', title: 'Navisworks Manage',
         description: 'Learn clash detection, 4D simulation, and project review with Navisworks.',
+        fullDescription: 'Navisworks là phần mềm hàng đầu để kiểm soát xung đột và mô phỏng tiến độ thi công. Khóa học giúp bạn quản lý dự án BIM một cách toàn diện từ khâu thiết kế đến thi công.',
         level: 'Advanced',
-        thumbnail: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&auto=format&fit=crop&q=60',
-        price: 4000000, duration: '2 months', totalStudents: 45, rating: 4.6, modules: 8
+        thumbnail: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&auto=format&fit=crop&q=60',
+        price: 4000000, duration: '2 tháng', totalStudents: 45, rating: 4.6, modules: 8,
+        benefits: [
+            'Kiểm soát xung đột (Clash Detection) chuyên sâu',
+            'Lập mô phỏng tiến độ thi công 4D',
+            'Bóc tách khối lượng (Quantification) từ mô hình',
+            'Tổ chức họp phối hợp BIM hiệu quả'
+        ],
+        curriculumOverview: [
+            { title: 'Chương 1: Tổng quan và Hợp nhất mô hình', content: 'Append, Merge mô hình từ nhiều bộ môn khác nhau.' },
+            { title: 'Chương 2: Kiểm soát xung đột', content: 'Thiết lập quy tắc kiểm tra, xuất báo cáo xung đột.' },
+            { title: 'Chương 3: Mô phỏng 4D và Timeliner', content: 'Liên kết mô hình với tiến độ thi công thực tế.' },
+            { title: 'Chương 4: Review và Markup', content: 'Ghi chú, đo đạc và tạo hoạt cảnh thuyết trình.' }
+        ],
+        targetAudience: ['Kỹ sư quản lý dự án, giám sát thi công', 'BIM Coordinator, BIM Manager', 'Người làm công tác đấu thầu và lập tiến độ']
     },
 ];
 
@@ -596,6 +680,7 @@ export const navigation = {
         { name: 'Students', href: '/admin/students', icon: GraduationCap },
         { name: 'Branches', href: '/admin/branches', icon: MapPin },
         { name: 'Financials', href: '/admin/finance', icon: CreditCard },
+        { name: 'Landing Page', href: '/admin/landing', icon: Globe },
         { name: 'Roles', href: '/admin/roles', icon: Shield },
         { name: 'Tickets', href: '/admin/tickets', icon: Ticket },
         { name: 'Settings', href: '/admin/settings', icon: Settings },
@@ -649,3 +734,86 @@ export function getActiveCount(role: string): { total: number; active: number; i
         inactive: filtered.filter(u => u.status === 'inactive').length,
     };
 }
+
+// =============================================
+// LANDING PAGE DATA
+// =============================================
+export interface Testimonial {
+    id: string;
+    name: string;
+    role: string;
+    content: string;
+    avatar: string;
+    rating: number;
+}
+
+export interface Partner {
+    id: string;
+    name: string;
+    logo: string;
+}
+
+export interface FAQ {
+    id: string;
+    question: string;
+    answer: string;
+}
+
+export interface BlogPost {
+    id: string;
+    title: string;
+    excerpt: string;
+    content: string;
+    authorId: string;
+    authorName: string;
+    date: string;
+    thumbnail: string;
+    category: string;
+    readTime: string;
+}
+
+export const testimonials: Testimonial[] = [
+    { id: 't1', name: 'Nguyễn Văn A', role: 'Kỹ sư BIM', content: 'Khóa học Revit tại Vinacon rất thực tế, giúp tôi áp dụng ngay vào công việc.', avatar: 'https://ui-avatars.com/api/?name=Nguyen+Van+A&background=random', rating: 5 },
+    { id: 't2', name: 'Trần Thị C', role: 'Sinh viên Kiến trúc', content: 'Giảng viên nhiệt tình, hỗ trợ giải đáp thắc mắc ngay cả sau giờ học.', avatar: 'https://ui-avatars.com/api/?name=Tran+Thi+C&background=random', rating: 5 }
+];
+
+export const partners: Partner[] = [
+    { id: 'p1', name: 'Autodesk', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Autodesk_Logo_2013-2021.svg/2560px-Autodesk_Logo_2013-2021.svg.png' },
+    { id: 'p2', name: 'Trimble', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Trimble_logo.svg/2560px-Trimble_logo.svg.png' },
+    { id: 'p3', name: 'Bentley Systems', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Bentley_Systems_Logo.svg/2560px-Bentley_Systems_Logo.svg.png' },
+    { id: 'p4', name: 'Graphisoft', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Graphisoft_Logo.svg/2560px-Graphisoft_Logo.svg.png' },
+    { id: 'p5', name: 'Unity', logo: 'https://upload.wikimedia.org/wikipedia/commons/1/19/Unity_Technologies_logo.svg' },
+    { id: 'p6', name: 'Nvidia', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a4/NVIDIA_logo.svg' }
+];
+
+export const blogPosts: BlogPost[] = [
+    {
+        id: 'b1',
+        title: 'Lộ trình trở thành BIM Manager chuyên nghiệp năm 2024',
+        excerpt: 'Khám phá những kỹ năng và chứng chỉ cần thiết để tiến xa trong sự nghiệp quản lý BIM.',
+        content: '<h2>1. BIM là gì?</h2><p>BIM không chỉ là phần mềm, đó là quy trình làm việc...</p>',
+        authorId: 'u2',
+        authorName: 'Trần Thị B',
+        date: '10/02/2024',
+        thumbnail: 'https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=800&auto=format&fit=crop&q=60',
+        category: 'Sự nghiệp',
+        readTime: '5 phút'
+    },
+    {
+        id: 'b2',
+        title: '5 Plugin Revit không thể thiếu cho kỹ sư kết cấu',
+        excerpt: 'Tăng tốc độ làm việc của bạn với những công cụ tự động hóa mạnh mẽ này.',
+        content: '<h2>Tự động hóa trong Revit</h2><p>Việc sử dụng plugin giúp tiết kiệm 30% thời gian...</p>',
+        authorId: 'u2',
+        authorName: 'Trần Thị B',
+        date: '08/02/2024',
+        thumbnail: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&auto=format&fit=crop&q=60',
+        category: 'Kỹ thuật',
+        readTime: '3 phút'
+    }
+];
+
+export const faqs: FAQ[] = [
+    { id: 'f1', question: 'Tôi có được cấp chứng chỉ sau khóa học không?', answer: 'Có, bạn sẽ được cấp chứng chỉ hoàn thành khóa học từ Vinacon Tech sau khi đạt bài kiểm tra cuối khóa.' },
+    { id: 'f2', question: 'Hình thức học như thế nào?', answer: 'Chúng tôi hỗ trợ cả hình thức học Online qua Zoom và Offline tại văn phòng Vinacon.' }
+];

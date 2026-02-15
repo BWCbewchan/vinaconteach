@@ -77,7 +77,7 @@ export default function RndDashboard() {
                                 <div key={cur.id} className="flex items-center justify-between border-b pb-4 last:border-0 last:pb-0">
                                     <div className="flex items-center gap-4">
                                         <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold">
-                                            {cur.code?.substring(0,2) || 'RV'}
+                                            RV
                                         </div>
                                         <div className="space-y-1">
                                             <p className="text-sm font-medium leading-none">{cur.title}</p>

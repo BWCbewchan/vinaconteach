@@ -28,7 +28,9 @@ export default function RndResourcesPage() {
         const path = [];
         while (current) {
             path.unshift({ id: current.id, name: current.name });
-            current = mockFolders.find(f => f.id === current.parentId);
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+            const parentId = current.parentId;
+            current = mockFolders.find(f => f.id === parentId);
         }
         return [...crumbs, ...path];
     };

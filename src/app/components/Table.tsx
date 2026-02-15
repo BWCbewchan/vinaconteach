@@ -1,8 +1,20 @@
 "use client";
 
+import {
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    Table as TablePrimitive,
+    TableRow,
+} from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { ArrowUpDown } from "lucide-react";
+import * as React from "react";
 
+/**
+ * @deprecated Use Table primitives from @/components/ui/table instead
+ */
 export interface TableColumn<T> {
     key: string;
     title: string;
@@ -11,6 +23,9 @@ export interface TableColumn<T> {
     className?: string;
 }
 
+/**
+ * @deprecated Use Table primitives from @/components/ui/table instead
+ */
 export interface TableProps<T> {
     columns: TableColumn<T>[];
     data: T[];
@@ -22,6 +37,10 @@ export interface TableProps<T> {
     className?: string;
 }
 
+/**
+ * @deprecated Use Table primitives from @/components/ui/table instead
+ * Unified Table component wrapper for backward compatibility
+ */
 export function Table<T extends Record<string, unknown>>({
     columns,
     data,
@@ -34,11 +53,11 @@ export function Table<T extends Record<string, unknown>>({
 }: TableProps<T>) {
     return (
         <div className={cn("w-full overflow-x-auto rounded-xl border border-slate-200", className)}>
-            <table className="w-full text-sm">
-                <thead>
-                    <tr className="bg-slate-50">
+            <TablePrimitive className="w-full text-sm">
+                <TableHeader>
+                    <TableRow className="bg-slate-50 hover:bg-slate-50/80">
                         {columns.map((col) => (
-                            <th
+                            <TableHead
                                 key={col.key}
                                 className={cn(
                                     "px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider",
@@ -54,36 +73,36 @@ export function Table<T extends Record<string, unknown>>({
                                     {col.title}
                                     {col.sortable && <ArrowUpDown className={cn("w-3 h-3", sortKey === col.key && "text-primary")} />}
                                 </div>
-                            </th>
+                            </TableHead>
                         ))}
-                    </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
+                    </TableRow>
+                </TableHeader>
+                <TableBody className="divide-y divide-slate-200">
                     {data.map((row, i) => (
-                        <tr
+                        <TableRow
                             key={i}
                             className={cn(
                                 "transition-colors",
                                 striped && i % 2 === 1 && "bg-slate-50/50",
-                                hoverable && "hover:bg-slate-50"
+                                !hoverable && "hover:bg-transparent"
                             )}
                         >
                             {columns.map((col) => (
-                                <td key={col.key} className={cn("px-4 py-3 text-slate-700", col.className)}>
+                                <TableCell key={col.key} className={cn("px-4 py-3 text-slate-700", col.className)}>
                                     {col.render ? col.render(row[col.key], row, i) : (row[col.key] as React.ReactNode)}
-                                </td>
+                                </TableCell>
                             ))}
-                        </tr>
+                        </TableRow>
                     ))}
                     {data.length === 0 && (
-                        <tr>
-                            <td colSpan={columns.length} className="px-4 py-8 text-center text-slate-400">
+                        <TableRow>
+                            <TableCell colSpan={columns.length} className="px-4 py-8 text-center text-slate-400">
                                 Không có dữ liệu
-                            </td>
-                        </tr>
+                            </TableCell>
+                        </TableRow>
                     )}
-                </tbody>
-            </table>
+                </TableBody>
+            </TablePrimitive>
         </div>
     );
 }

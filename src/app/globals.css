@@ -423,9 +423,15 @@ body {
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/50 scroll-mt-20;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto px-6 md:px-10 lg:px-12 max-w-7xl w-full;
   }
 }

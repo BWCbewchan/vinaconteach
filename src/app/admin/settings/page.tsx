@@ -18,7 +18,7 @@ export default function AdminSettingsPage() {
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <Label>Institute Name</Label>
-                        <Input defaultValue="Vinacon Institute" />
+                        <Input defaultValue="Vinacon Tech" />
                     </div>
                     <div className="space-y-2">
                         <Label>Support Email</Label>

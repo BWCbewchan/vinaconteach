@@ -54,22 +54,22 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
             )}
         >
             {options.map((option) => (
-                <div key={option.value} className="flex items-start space-x-2">
+                <div key={option.value} className="flex items-start space-x-2.5 group cursor-pointer">
                     <UiRadioGroupItem 
                         value={option.value} 
                         id={`${name}-${option.value}`} 
                         disabled={option.disabled}
-                        className="mt-1"
+                        className="mt-0.5 border-slate-300 dark:border-slate-700 data-[state=checked]:border-primary transition-all"
                     />
-                    <div className="grid gap-1.5 leading-none">
+                    <div className="grid gap-1 leading-none">
                         <Label
                             htmlFor={`${name}-${option.value}`}
-                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                            className="text-sm font-medium text-slate-900 dark:text-slate-100 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
                         >
                             {option.label}
                         </Label>
                         {option.description && (
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-[13px] text-slate-500 dark:text-slate-400">
                                 {option.description}
                             </p>
                         )}

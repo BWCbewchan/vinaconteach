@@ -402,7 +402,7 @@ export default function DashboardPage() {
                             </button>
                             <DropdownMenu
                                 trigger={<Avatar name="Admin User" size="sm" status="online" />}
-                                align="right"
+                                align="end"
                                 items={[
                                     { label: "Hồ sơ cá nhân", icon: <Users className="w-4 h-4" />, onClick: () => { } },
                                     { label: "Cài đặt", icon: <Settings className="w-4 h-4" />, onClick: () => { } },

@@ -1,4 +1,5 @@
 import { Slot, Slottable } from "@radix-ui/react-slot"
+
 import { cva, type VariantProps } from "class-variance-authority"
 import { Loader2 } from "lucide-react"
 import * as React from "react"
@@ -52,7 +53,7 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, loading = false, leftIcon, rightIcon, children, disabled, ...props }, ref) => {
-    const Comp = asChild ? Slot.Root : "button"
+    const Comp = asChild ? Slot : "button"
 
     return (
       <Comp

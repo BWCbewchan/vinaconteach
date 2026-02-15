@@ -1,8 +1,20 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import * as React from "react";
+import {
+  Pagination as PaginationRoot,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
+/**
+ * @deprecated Use Pagination primitives from @/components/ui/pagination instead
+ */
 export interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -10,6 +22,10 @@ export interface PaginationProps {
   className?: string;
 }
 
+/**
+ * @deprecated Use Pagination primitives from @/components/ui/pagination instead
+ * Pagination component wrapper for backward compatibility
+ */
 export const Pagination: React.FC<PaginationProps> = ({
   currentPage,
   totalPages,
@@ -33,42 +49,50 @@ export const Pagination: React.FC<PaginationProps> = ({
   };
 
   return (
-    <nav aria-label="Pagination" className={cn("flex items-center gap-1", className)}>
-      <button
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
-        aria-label="Previous"
-      >
-        <ChevronLeft className="w-4 h-4" />
-      </button>
-      {getPageNumbers().map((page, i) =>
-        page === "..." ? (
-          <span key={`dots-${i}`} className="px-2 text-slate-400">…</span>
-        ) : (
-          <button
-            key={page}
-            onClick={() => onPageChange(page as number)}
-            className={cn(
-              "w-9 h-9 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer",
-              currentPage === page
-                ? "bg-primary text-white shadow-md"
-                : "text-slate-600 hover:bg-slate-100"
+    <PaginationRoot className={className}>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious
+            href="#"
+            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+              e.preventDefault();
+              if (currentPage > 1) onPageChange(currentPage - 1);
+            }}
+            className={cn(currentPage === 1 && "pointer-events-none opacity-50")}
+            size="default"
+          />
+        </PaginationItem>
+        {getPageNumbers().map((page, i) => (
+          <PaginationItem key={i}>
+            {page === "..." ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationLink
+                href="#"
+                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+                  e.preventDefault();
+                  onPageChange(page as number);
+                }}
+                isActive={currentPage === page}
+                size="default"
+              >
+                {page}
+              </PaginationLink>
             )}
-            aria-current={currentPage === page ? "page" : undefined}
-          >
-            {page}
-          </button>
-        )
-      )}
-      <button
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
-        aria-label="Next"
-      >
-        <ChevronRight className="w-4 h-4" />
-      </button>
-    </nav>
+          </PaginationItem>
+        ))}
+        <PaginationItem>
+          <PaginationNext
+            href="#"
+            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+              e.preventDefault();
+              if (currentPage < totalPages) onPageChange(currentPage + 1);
+            }}
+            className={cn(currentPage === totalPages && "pointer-events-none opacity-50")}
+            size="default"
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </PaginationRoot>
   );
 };

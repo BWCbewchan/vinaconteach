@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { AlertTriangle, FolderOpen, Inbox, SearchX } from "lucide-react";
+import React from "react";
 
 export type EmptyPreset = "no-data" | "no-results" | "error" | "empty-folder";
 
@@ -66,26 +67,30 @@ export function EmptyState({
     return (
         <div
             className={cn(
-                "flex flex-col items-center justify-center py-16 px-6 text-center",
+                "flex flex-col items-center justify-center py-20 px-6 text-center animate-in fade-in zoom-in-95 duration-500",
                 className
             )}
         >
             <div
-                className="w-20 h-20 rounded-2xl flex items-center justify-center mb-5"
+                className="w-24 h-24 rounded-[2rem] flex items-center justify-center mb-6 shadow-xl shadow-slate-200 dark:shadow-none transition-transform hover:scale-110"
                 style={{
-                    backgroundColor: `${config.color}10`,
+                    backgroundColor: `${config.color}15`,
                     color: config.color,
                 }}
             >
-                {icon || config.icon}
+                {icon ? (
+                    <div className="w-12 h-12 flex items-center justify-center">
+                        {icon}
+                    </div>
+                ) : config.icon}
             </div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-1.5">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2">
                 {title || config.title}
             </h3>
-            <p className="text-sm text-slate-500 max-w-sm mb-6">
+            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm mb-8 leading-relaxed">
                 {description || config.description}
             </p>
-            {action && <div>{action}</div>}
+            {action && <div className="animate-in slide-in-from-bottom-4 duration-700">{action}</div>}
         </div>
     );
 }

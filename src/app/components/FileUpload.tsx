@@ -92,7 +92,7 @@ export function FileUpload({
     return (
         <div className={cn("w-full", className)}>
             {label && (
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                <label className="block text-sm font-bold text-slate-900 dark:text-slate-100 mb-2">
                     {label}
                 </label>
             )}
@@ -122,41 +122,41 @@ export function FileUpload({
                     input.click();
                 }}
                 className={cn(
-                    "relative border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200",
+                    "relative border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-all duration-300",
                     isDragOver
-                        ? "border-[#1152D4] bg-[#1152D4]/5"
-                        : "border-slate-300 hover:border-[#1152D4]/50 hover:bg-slate-50",
+                        ? "border-primary bg-primary/5 shadow-inner"
+                        : "border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-900/50",
                     disabled && "opacity-50 cursor-not-allowed pointer-events-none"
                 )}
             >
-                <div className="flex flex-col items-center gap-3">
+                <div className="flex flex-col items-center gap-4">
                     <div
                         className={cn(
-                            "w-12 h-12 rounded-xl flex items-center justify-center transition-colors",
+                            "w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 shadow-sm",
                             isDragOver
-                                ? "bg-[#1152D4]/10 text-[#1152D4]"
-                                : "bg-slate-100 text-slate-400"
+                                ? "bg-primary text-primary-foreground scale-110"
+                                : "bg-slate-100 dark:bg-slate-800 text-slate-400 group-hover:text-primary"
                         )}
                     >
-                        <Upload className="w-6 h-6" />
+                        <Upload className="w-7 h-7" />
                     </div>
-                    <div>
-                        <p className="text-sm font-medium text-slate-700">
+                    <div className="space-y-1">
+                        <p className="text-base font-bold text-slate-900 dark:text-slate-100">
                             {isDragOver ? (
-                                "Thả file tại đây"
+                                "Thả file để tải lên"
                             ) : (
                                 <>
                                     Kéo thả file hoặc{" "}
-                                    <span className="text-[#1152D4]">
+                                    <span className="text-primary hover:underline underline-offset-4 transition-all">
                                         chọn từ máy tính
                                     </span>
                                 </>
                             )}
                         </p>
-                        <p className="text-xs text-slate-400 mt-1">
+                        <p className="text-xs font-medium text-slate-400 dark:text-slate-500">
                             {accept
-                                ? `Chấp nhận: ${accept}`
-                                : "Tất cả loại file"}{" "}
+                                ? `Hỗ trợ: ${accept}`
+                                : "Hỗ trợ tất cả định dạng"}{" "}
                             • Tối đa {maxSize}MB
                         </p>
                     </div>
@@ -165,28 +165,32 @@ export function FileUpload({
 
             {/* Error */}
             {error && (
-                <p className="text-xs text-red-500 mt-1.5">{error}</p>
+                <p className="text-xs font-bold text-red-500 mt-2 flex items-center gap-1.5 animate-in slide-in-from-top-1">
+                    <span className="w-1 h-1 rounded-full bg-red-500" /> {error}
+                </p>
             )}
 
             {/* Helper text */}
             {helperText && !error && (
-                <p className="text-xs text-slate-500 mt-1.5">{helperText}</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2">{helperText}</p>
             )}
 
             {/* File list */}
             {files.length > 0 && (
-                <div className="mt-3 space-y-2">
+                <div className="mt-4 space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
                     {files.map((file, index) => (
                         <div
                             key={index}
-                            className="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-200 group hover:border-slate-300 transition-colors"
+                            className="flex items-center gap-3 p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 group hover:border-primary/30 hover:shadow-sm transition-all duration-200"
                         >
-                            {getFileIcon(file)}
+                            <div className="p-2 bg-slate-50 dark:bg-slate-800 rounded-lg group-hover:bg-primary/5 transition-colors">
+                                {getFileIcon(file)}
+                            </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium text-slate-700 truncate">
+                                <p className="text-sm font-bold text-slate-700 dark:text-slate-200 truncate group-hover:text-primary transition-colors">
                                     {file.name}
                                 </p>
-                                <p className="text-xs text-slate-400">
+                                <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                                     {formatSize(file.size)}
                                 </p>
                             </div>
@@ -195,9 +199,10 @@ export function FileUpload({
                                     e.stopPropagation();
                                     removeFile(index);
                                 }}
-                                className="p-1 rounded-md text-slate-400 hover:text-red-500 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-all"
+                                className="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 opacity-0 group-hover:opacity-100 transition-all duration-200"
+                                title="Xóa file"
                             >
-                                <X className="w-4 h-4" />
+                                <X className="w-4.5 h-4.5" />
                             </button>
                         </div>
                     ))}

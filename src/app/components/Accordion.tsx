@@ -33,22 +33,46 @@ export const Accordion: React.FC<AccordionProps> = ({
     defaultOpen = [],
     className,
 }) => {
+    if (multiple) {
+        return (
+            <UiAccordion
+                type="multiple"
+                defaultValue={defaultOpen}
+                className={cn("w-full bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden", className)}
+            >
+                {items.map((item) => (
+                    <AccordionItem key={item.value} value={item.value} className="border-slate-200 dark:border-slate-800 last:border-0">
+                        <AccordionTrigger className="px-5 py-4 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900/50 hover:no-underline transition-all">
+                            <div className="flex items-center gap-3">
+                                {item.icon && <span className="text-primary">{item.icon}</span>}
+                                <span>{item.title}</span>
+                            </div>
+                        </AccordionTrigger>
+                        <AccordionContent className="px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            {item.content}
+                        </AccordionContent>
+                    </AccordionItem>
+                ))}
+            </UiAccordion>
+        );
+    }
+
     return (
         <UiAccordion
-            type={multiple ? "multiple" : "single"}
-            defaultValue={multiple ? defaultOpen : defaultOpen[0]}
-            collapsible={!multiple}
-            className={cn("w-full border rounded-xl overflow-hidden", className)}
+            type="single"
+            defaultValue={defaultOpen[0]}
+            collapsible
+            className={cn("w-full bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden", className)}
         >
             {items.map((item) => (
-                <AccordionItem key={item.value} value={item.value}>
-                    <AccordionTrigger className="px-5 hover:bg-muted/50 hover:no-underline">
+                <AccordionItem key={item.value} value={item.value} className="border-slate-200 dark:border-slate-800 last:border-0">
+                    <AccordionTrigger className="px-5 py-4 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900/50 hover:no-underline transition-all">
                         <div className="flex items-center gap-3">
-                            {item.icon}
-                            <span className="text-sm">{item.title}</span>
+                            {item.icon && <span className="text-primary">{item.icon}</span>}
+                            <span>{item.title}</span>
                         </div>
                     </AccordionTrigger>
-                    <AccordionContent className="px-5 pb-4 text-sm text-muted-foreground">
+                    <AccordionContent className="px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                         {item.content}
                     </AccordionContent>
                 </AccordionItem>

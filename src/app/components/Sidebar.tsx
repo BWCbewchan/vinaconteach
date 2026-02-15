@@ -68,8 +68,8 @@ export function Sidebar({
     return (
         <aside
             className={cn(
-                "flex flex-col h-full bg-white border-r border-slate-200 transition-all duration-300",
-                collapsed ? "w-[68px]" : "w-[260px]",
+                "flex flex-col h-full bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 transition-all duration-300 ease-in-out",
+                collapsed ? "w-[72px]" : "w-[260px]",
                 className
             )}
         >
@@ -77,8 +77,8 @@ export function Sidebar({
             {header && (
                 <div
                     className={cn(
-                        "p-4 border-b border-slate-100",
-                        collapsed && "flex justify-center"
+                        "p-6 border-b border-slate-50 dark:border-slate-900/50",
+                        collapsed && "flex justify-center px-0"
                     )}
                 >
                     {header}
@@ -86,8 +86,8 @@ export function Sidebar({
             )}
 
             {/* Navigation */}
-            <nav className="flex-1 overflow-y-auto py-3 px-2">
-                <ul className="space-y-1">
+            <nav className="flex-1 overflow-y-auto py-6 px-3 scrollbar-none">
+                <ul className="space-y-1.5">
                     {items.map((item) => (
                         <SidebarMenuItem
                             key={item.label}
@@ -102,18 +102,24 @@ export function Sidebar({
 
             {/* Footer */}
             {footer && (
-                <div className="p-4 border-t border-slate-100">{footer}</div>
+                <div className="p-4 border-t border-slate-50 dark:border-slate-900/50 bg-slate-50/30 dark:bg-slate-900/10">
+                    {footer}
+                </div>
             )}
 
             {/* Collapse toggle */}
             <button
                 onClick={() => setCollapsed(!collapsed)}
-                className="p-3 border-t border-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-colors"
+                className="p-3 border-t border-slate-100 dark:border-slate-900 flex items-center justify-center text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-900 transition-all duration-200"
+                title={collapsed ? "Mở rộng" : "Thu gọn"}
             >
                 {collapsed ? (
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="w-5 h-5" />
                 ) : (
-                    <ChevronLeft className="w-4 h-4" />
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-60">
+                        <ChevronLeft className="w-4 h-4" />
+                        <span>Thu gọn</span>
+                    </div>
                 )}
             </button>
         </aside>
@@ -136,21 +142,26 @@ function SidebarMenuItem({
     const content = (
         <>
             {item.icon && (
-                <span className="flex-shrink-0 w-5 h-5">{item.icon}</span>
+                <span className={cn(
+                    "flex-shrink-0 w-5 h-5 transition-transform duration-200",
+                    item.active ? "text-primary" : "text-slate-500 group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-100"
+                )}>
+                    {item.icon}
+                </span>
             )}
             {!collapsed && (
                 <>
                     <span className="flex-1 truncate">{item.label}</span>
                     {item.badge && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-[#1152D4]/10 text-[#1152D4] font-medium">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-primary/10 text-primary font-bold uppercase tracking-wider">
                             {item.badge}
                         </span>
                     )}
                     {hasChildren && (
                         <ChevronRight
                             className={cn(
-                                "w-4 h-4 text-slate-400 transition-transform",
-                                expanded && "rotate-90"
+                                "w-4 h-4 text-slate-400 transition-transform duration-200",
+                                expanded && "rotate-90 text-primary"
                             )}
                         />
                     )}
@@ -160,10 +171,10 @@ function SidebarMenuItem({
     );
 
     const baseClasses = cn(
-        "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
+        "group w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 outline-none",
         item.active
-            ? "bg-[#1152D4]/10 text-[#1152D4]"
-            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+            ? "bg-primary/10 text-primary shadow-sm shadow-primary/5"
+            : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-slate-100",
         collapsed && "justify-center px-0"
     );
 

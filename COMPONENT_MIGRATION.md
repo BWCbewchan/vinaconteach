@@ -11,51 +11,45 @@ Hợp nhất hai thư mục components (`src/app/components` và `src/components
 
 ## 3. Danh sách Components đã xử lý
 
-### 3.1. Button
-- **Mới**: `src/components/ui/button.tsx`
-  - Đã nâng cấp thêm `loading`, `leftIcon`, `rightIcon`.
-  - Thêm variants `success`, `warning`.
-- **Cũ**: `src/app/components/Button.tsx`
-  - Đã refactor thành wrapper gọi `ui/button`.
-  - Map các variant cũ (`primary`, `danger`, etc.) sang variant mới.
+### 3.1. Core Components
+- **Button**: Unify `src/components/ui/button.tsx` và refactor `src/app/components/Button.tsx`.
+- **Input**: Tạo `src/components/ui/form-input.tsx` và refactor `src/app/components/Input.tsx`.
+- **Select**: Refactored `src/app/components/Select.tsx` to use `FormSelect`.
+- **Checkbox**: Tạo `src/components/ui/checkbox.tsx` và refactor `src/app/components/Checkbox.tsx`.
+- **RadioGroup**: Tạo `src/components/ui/radio-group.tsx` và refactor `src/app/components/RadioGroup.tsx`.
+- **Switch**: Refactor `src/app/components/Switch.tsx` sử dụng `ui/switch`.
+- **Textarea**: Refactor `src/app/components/Textarea.tsx` sử dụng `ui/textarea`.
 
-### 3.2. Input
-- **Mới**: `src/components/ui/form-input.tsx`
-  - Component mới `FormInput` bao gồm `Label`, `Input`, `Error message`, `Helper text`.
-  - Hỗ trợ `password` toggle visibility.
-- **Cũ**: `src/app/components/Input.tsx`
-  - Đã refactor thành wrapper trỏ tới `FormInput`.
+### 3.2. Data Display
+- **Card**: Tạo `src/components/ui/stat-card.tsx` và refactor `src/app/components/Card.tsx`.
+- **Avatar**: Refactor `src/app/components/Avatar.tsx` sử dụng `ui/avatar`.
+- **Badge**: Refactor `src/app/components/Badge.tsx` sử dụng `ui/badge`.
+- **Divider**: Refactor `src/app/components/Divider.tsx` sử dụng `ui/separator`.
+- **Tooltip**: Refactor `src/app/components/Tooltip.tsx` sử dụng `ui/tooltip`.
+- **Progress**: Refactor `src/app/components/Progress.tsx` sử dụng `ui/progress`.
+- **Skeleton**: Tạo `src/components/ui/skeleton.tsx` và refactor `src/app/components/Skeleton.tsx`.
+- **Table**: Unified logic in `src/components/ui/table.tsx` and updated `src/app/components/Table.tsx`.
 
-### 3.3. Card
-- **Mới**: `src/components/ui/stat-card.tsx`
-  - Component chuyên dụng cho hiển thị thống kê.
-- **Cũ**: `src/app/components/Card.tsx`
-  - Đã refactor thành wrapper sử dụng `ui/card` và `ui/stat-card`.
+### 3.3. Navigation & Overlay
+- **Modal**: Refactor `src/app/components/Modal.tsx` sử dụng `ui/dialog`.
+- **DropdownMenu**: Refactor `src/app/components/DropdownMenu.tsx` sử dụng `ui/dropdown-menu`.
+- **Tabs**: Refactor `src/app/components/Tabs.tsx` sử dụng `ui/tabs`.
+- **Accordion**: Tạo `src/components/ui/accordion.tsx` và refactor `src/app/components/Accordion.tsx`.
+- **Alert**: Tạo `src/components/ui/alert.tsx` và refactor `src/app/components/Alert.tsx`.
+- **Breadcrumb**: Created `src/components/ui/breadcrumb.tsx` and updated `src/app/components/Breadcrumb.tsx`.
+- **Pagination**: Created `src/components/ui/pagination.tsx` and updated `src/app/components/Pagination.tsx`.
+- **Toast**: Refactored `src/app/components/Toast.tsx` with Framer Motion and modern styling.
 
-### 3.4. Modal / Dialog
-- **Mới**: `src/components/ui/dialog.tsx` (giữ nguyên từ shadcn).
-- **Cũ**: `src/app/components/Modal.tsx`
-  - Đã refactor thành wrapper sử dụng `Dialog` primitive.
-  - Map props `isOpen` -> `open`, `onClose` -> `onOpenChange`.
-
-### 3.5. Select
-- **Mới**: `src/components/ui/form-select.tsx`
-  - Wrapper cho Radix Select với Label và Error support.
-- **Cũ**: `src/app/components/Select.tsx`
-  - Đã refactor thành wrapper sử dụng `FormSelect`.
-
-### 3.6. Chart
+### 3.4. Chart
 - **Refactor**: `src/components/ui/chart.tsx`
+  - Unified logic in `src/components/ui/chart.tsx` and updated `src/app/components/Chart.tsx`.
   - Sửa lỗi sizing props bị ignore.
   - Loại bỏ hardcoded classes, chuyển sang style props cho container.
 
 ## 4. Kế hoạch tiếp theo
 1. **Review & Test**: Kiểm tra hiển thị thực tế trên các trang (Dashboard, Settings, etc.).
 2. **Migration**: Dần dần thay thế import từ `src/app/components/*` sang `src/components/ui/*` trong các feature components.
-3. **Refactor tiếp**:
-   - `Table`: Chuyển đổi sang TanStack Table hoặc shadcn table.
-   - `Avatar`, `Badge`, `Switch`: Áp dụng chiến lược tương tự (wrapper).
-   - `Skeleton`: Di chuyển về `ui/skeleton`.
+3. **Clean up**: Xóa các wrapper trong `src/app/components` khi không còn usage nào (sau khi migration hoàn tất).
 
 ## 5. Hướng dẫn sử dụng mới
 

@@ -24,19 +24,20 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
             <UiCard
                 ref={ref}
                 className={cn(
+                    "bg-white dark:bg-slate-950",
                     // Variants overrides
-                    variant === "default" && "border-border shadow-sm",
-                    variant === "bordered" && "border-2 border-border shadow-none",
-                    variant === "elevated" && "shadow-md border-transparent",
+                    variant === "default" && "border-slate-200 dark:border-slate-800 shadow-sm",
+                    variant === "bordered" && "border-2 border-slate-200 dark:border-slate-800 shadow-none",
+                    variant === "elevated" && "shadow-lg border-transparent",
 
                     // Padding
                     padding === "none" && "p-0",
-                    padding === "sm" && "p-3",
-                    padding === "md" && "p-5",
+                    padding === "sm" && "p-4",
+                    padding === "md" && "p-6",
                     padding === "lg" && "p-8",
 
                     // Hover
-                    hoverable && "hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer",
+                    hoverable && "hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200",
                     
                     className
                 )}
